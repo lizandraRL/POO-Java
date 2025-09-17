@@ -1,0 +1,220 @@
+1-Usando a classe BufferedReader para entrada de dados, crie uma classe que receba o valor
+de um produto e a porcentagem de desconto, calcule e mostre o valor do desconto e o valor do
+produto com o desconto. Observação: o valor do desconto é calculado por meio da fórmula: valor
+do desconto = valor do produto * percentual de desconto /100.
+
+public class Produto {
+    private double valor;
+    private double percentualDesconto;
+
+     public Produto(double valor, double percentualDesconto) {
+        this.valor = valor;
+        this.percentualDesconto = percentualDesconto;
+    }
+
+        public double calcularDesconto() {
+        return valor * percentualDesconto / 100;
+    }
+
+    // Método para calcular o valor com desconto
+    public double valorComDesconto() {
+        return valor - calcularDesconto();
+    }
+
+    // Método para exibir os resultados
+    public void mostrarResultado() {
+        double desconto = calcularDesconto();
+        double valorFinal = valorComDesconto();
+        System.out.printf("Valor original do produto: R$ %.2f%n", valor);
+        System.out.printf("Desconto: R$ %.2f (%.0f%%)%n", desconto, percentualDesconto);
+        System.out.printf("Valor com desconto: R$ %.2f%n", valorFinal);
+    }
+
+    // Método principal para testar a classe
+    public static void main(String[] args) {
+        Produto produto = new Produto(200.0, 15); // Exemplo: R$200 com 15% de desconto
+        produto.mostrarResultado();
+    }
+}
+
+
+2-Usando a classe Scanner para entrada de dados, faça uma classe que receba dois valores inteiros. O primeiro valor
+corresponde à quantidade de pontos do líder do campeonato brasileiro de futebol. O segundo valor corresponde à quantidade
+de pontos do time lanterna. Considerando que cada vitória vale 3 pontos, elabore uma classe que calcule o número de vitórias
+necessárias para que o time lanterna alcance (ou ultrapasse) o líder. Por exemplo, supondo que as quantidades de ponto
+fornecidas sejam 40 e 22, então o número de vitórias apresentada na saída deverá ser 6, pois (40 - 22)/3 = 6;
+
+import java.util.Scanner;
+
+public class Campeonato {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Entrada de dados
+        System.out.print("Digite os pontos do líder: ");
+        int pontosLider = scanner.nextInt();
+
+        System.out.print("Digite os pontos do lanterna: ");
+        int pontosLanterna = scanner.nextInt();
+
+        // Cálculo da diferença
+        int diferenca = pontosLider - pontosLanterna;
+
+        // Se o lanterna já tem mais pontos, não precisa de vitórias
+        if (diferenca <= 0) {
+            System.out.println("O time lanterna já alcançou ou ultrapassou o líder.");
+        } else {
+            // Cada vitória vale 3 pontos
+            int vitoriasNecessarias = (int) Math.ceil(diferenca / 3.0);
+
+            System.out.println("Vitórias necessárias para alcançar ou ultrapassar o líder: " + vitoriasNecessarias);
+        }
+
+        scanner.close();
+    }
+}
+
+3- O Imposto sobre a Transmissão de Bens Imóveis (ITBI) é aplicado sobre o valor de um imóvel a ser negociado. A base de cálculo do ITBI
+(o valor a ser considerado no cálculo) será o maior valor entre o valor de transação (o valor negociado) e o valor venal de referência
+(fornecido pela Prefeitura). Com base nisso, elabore uma classe que receba o valor da transação, o valor venal e o percentual de imposto.
+Após isso, encontre o maior valor e aplique o percentual sobre ele. Ao final, apresente o valor do imposto a ser pago. Observação: o valor do
+imposto a ser pago é calculado por meio da fórmula: valor do imposto = maior valor * percentual / 100. Para entrada e saída de dados utilize a classe JOptionPane.
+import java.util.Scanner;
+
+public class CalculoITBI {
+    
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Entrada de dados
+        System.out.print("Digite o valor da transação do imóvel: ");
+        double valorTransacao = scanner.nextDouble();
+
+        System.out.print("Digite o valor venal de referência do imóvel: ");
+        double valorVenal = scanner.nextDouble();
+
+        System.out.print("Digite o percentual de imposto (ex: 2 para 2%): ");
+        double percentual = scanner.nextDouble();
+
+        // Determinar o maior valor
+        double baseCalculo = Math.max(valorTransacao, valorVenal);
+
+        // Calcular o valor do imposto
+        double valorImposto = baseCalculo * percentual / 100;
+
+        // Apresentar o resultado
+        System.out.printf("Base de cálculo (maior valor): R$ %.2f%n", baseCalculo);
+        System.out.printf("Percentual do imposto: %.2f%%%n", percentual);
+        System.out.printf("Valor do imposto a ser pago: R$ %.2f%n", valorImposto);
+
+        scanner.close();
+    }
+}
+
+
+4-Usando a classe JOptionPane para entrada de dados, elabore uma classe que receba a nota de duas provas e de um trabalho.
+Calcule e mostre a média e o resultado final (aprovado ou reprovado). Para calcular a média utilize a fórmula seguinte:
+média = (nota da prova 1 + nota da prova 2 + nota do trabalho)/3. Considere que a média mínima para aprovação é 6.
+import javax.swing.JOptionPane; // Importa a classe JOptionPane para entrada e saída de dados com janelas
+
+public class MediaAluno {
+    public static void main(String[] args) {
+        try {
+            // Solicita a nota da Prova 1 ao usuário
+            String prova1Str = JOptionPane.showInputDialog(null,
+                "Digite a nota da Prova 1:", "Entrada de Dados", JOptionPane.QUESTION_MESSAGE);
+
+            // Solicita a nota da Prova 2 ao usuário
+            String prova2Str = JOptionPane.showInputDialog(null,
+                "Digite a nota da Prova 2:", "Entrada de Dados", JOptionPane.QUESTION_MESSAGE);
+
+            // Solicita a nota do Trabalho ao usuário
+            String trabalhoStr = JOptionPane.showInputDialog(null,
+                "Digite a nota do Trabalho:", "Entrada de Dados", JOptionPane.QUESTION_MESSAGE);
+
+            // Converte as strings recebidas para números decimais (double)
+            double notaProva1 = Double.parseDouble(prova1Str);
+            double notaProva2 = Double.parseDouble(prova2Str);
+            double notaTrabalho = Double.parseDouble(trabalhoStr);
+
+            // Calcula a média das três notas
+            double media = (notaProva1 + notaProva2 + notaTrabalho) / 3;
+
+            // Verifica se o aluno foi aprovado (média >= 6) ou reprovado
+            String resultado = (media >= 6.0) ? "Aprovado" : "Reprovado";
+
+            // Cria a mensagem de saída formatada com duas casas decimais
+            String mensagem = String.format("Média: %.2f\nResultado: %s", media, resultado);
+
+            // Exibe a média e o resultado final em uma caixa de diálogo
+            JOptionPane.showMessageDialog(null, mensagem, "Resultado Final", JOptionPane.INFORMATION_MESSAGE);
+
+        } catch (NumberFormatException e) {
+            // Caso o usuário digite algo que não seja número, mostra mensagem de erro
+            JOptionPane.showMessageDialog(null,
+                "Erro: Digite apenas números válidos (utilize ponto em vez de vírgula).",
+                "Entrada Inválida", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+}
+
+5-Considere a seguinte informação a respeito do cálculo da aposentadoria. Para se aposentar por idade, as mulheres precisam
+ter atingido 60 anos de idade e os homens 65. Já na aposentadoria por tempo de contribuição, o tempo mínimo exigido é de
+30 anos para as mulheres e de 35 anos para os homens. Com base nessas informações , elabore uma classe que receba a idade de
+uma pessoa, seu sexo e a quantidade de anos de contribuição. A seguir calcule a quantidade de anos que falta de contribuição
+para se aposentar, ou então emita a mensagem: "Você já tem o direito a aposentadoria".
+
+import javax.swing.JOptionPane;
+
+public class VerificaAposentadoria {
+
+    public static void main(String[] args) {
+        try {
+            // Entrada da idade
+            String idadeStr = JOptionPane.showInputDialog(null,
+                    "Digite sua idade:", "Aposentadoria", JOptionPane.QUESTION_MESSAGE);
+
+            // Entrada do sexo
+            String sexoStr = JOptionPane.showInputDialog(null,
+                    "Digite seu sexo (M para masculino, F para feminino):", "Aposentadoria", JOptionPane.QUESTION_MESSAGE);
+
+            // Entrada do tempo de contribuição
+            String contribuicaoStr = JOptionPane.showInputDialog(null,
+                    "Digite o tempo de contribuição (em anos):", "Aposentadoria", JOptionPane.QUESTION_MESSAGE);
+
+            // Conversões
+            int idade = Integer.parseInt(idadeStr);
+            String sexo = sexoStr.trim().toUpperCase();
+            int tempoContribuicao = Integer.parseInt(contribuicaoStr);
+
+            // Regras de aposentadoria
+            int idadeMinima = sexo.equals("F") ? 60 : 65;
+            int tempoMinimoContribuicao = sexo.equals("F") ? 30 : 35;
+
+            // Verifica se tem direito à aposentadoria
+            boolean porIdade = idade >= idadeMinima;
+            boolean porContribuicao = tempoContribuicao >= tempoMinimoContribuicao;
+
+            String mensagem;
+
+            if (porIdade || porContribuicao) {
+                mensagem = "Você já tem o direito à aposentadoria.";
+            } else {
+                int anosRestantes = tempoMinimoContribuicao - tempoContribuicao;
+                mensagem = "Faltam " + anosRestantes + " ano(s) de contribuição para se aposentar.";
+            }
+
+            // Exibe o resultado
+            JOptionPane.showMessageDialog(null, mensagem, "Resultado", JOptionPane.INFORMATION_MESSAGE);
+
+        } catch (NumberFormatException e) {
+            // Caso ocorra erro de entrada inválida
+            JOptionPane.showMessageDialog(null,
+                    "Erro: Certifique-se de digitar apenas números válidos para idade e contribuição.",
+                    "Erro de Entrada", JOptionPane.ERROR_MESSAGE);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,
+                    "Ocorreu um erro inesperado.", "Erro", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+}
